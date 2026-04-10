@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI動画生成サービス 業務整理・営業活用ガイド｜株式会社ソウルシンクス</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1A3A5C;--blue:#2E75B6;--light:#D6E4F0;--accent:#F0A500;
+  --bg:#ffffff;--bg2:#F7F9FB;--bg3:#EEF2F6;
+  --text:#1a1a1a;--muted:#666;--border:#dde3ea;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);background:#F4F7FA;font-size:14px;line-height:1.7}
+
+/* LAYOUT */
+.site{max-width:880px;margin:0 auto;padding:0 16px 60px}
+
+/* STICKY NAV */
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 0}
+.nav-inner{max-width:880px;margin:0 auto;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav-logo{font-weight:700;font-size:12px;color:var(--navy);margin-right:8px;white-space:nowrap}
+.nav a{font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:20px;color:var(--muted);text-decoration:none;background:#fff;transition:all .15s;white-space:nowrap}
+.nav a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;padding:3rem 2.5rem 2.5rem;border-radius:0 0 16px 16px;margin-bottom:2rem}
+.hero-badge{display:inline-block;background:var(--accent);color:#1a1000;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;letter-spacing:.06em;margin-bottom:.9rem}
+.hero h1{font-size:26px;font-weight:700;line-height:1.35;margin-bottom:.6rem}
+.hero p{font-size:13px;opacity:.75;max-width:540px;line-height:1.7}
+.hero-meta{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.hero-meta span{font-size:12px;opacity:.6;display:flex;align-items:center;gap:6px}
+.hero-meta span::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+/* CARD WRAPPER */
+.card{background:var(--bg);border-radius:12px;border:1px solid var(--border);padding:1.75rem;margin-bottom:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:.7rem;border-bottom:2px solid var(--navy)}
+.section-num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-title{font-size:17px;font-weight:700;color:var(--navy)}
+
+.sub-title{font-size:13px;font-weight:700;color:var(--blue);margin:1.25rem 0 .7rem;padding-left:10px;border-left:3px solid var(--blue)}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:.75rem}
+.tbl th{background:var(--navy);color:#fff;padding:9px 12px;text-align:left;font-weight:500;font-size:12px}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+.tbl tr:nth-child(even) td{background:var(--bg2)}
+.tbl .bold td{font-weight:700;background:var(--light)!important;color:var(--navy)}
+.tbl-center td:not(:first-child){text-align:center;color:var(--muted)}
+
+/* KPI CARDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1rem}
+.kpi{background:var(--bg2);border-radius:8px;padding:.9rem 1rem;border:1px solid var(--border)}
+.kpi-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:700;color:var(--navy);line-height:1}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* FLOW */
+.flow{display:flex;overflow-x:auto;margin-bottom:1rem;padding-bottom:4px;gap:0}
+.flow-step{flex:1;min-width:110px;background:var(--bg2);border:1px solid var(--border);padding:.75rem .5rem;text-align:center;position:relative;font-size:12px}
+.flow-step:not(:last-child)::after{content:'›';position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:900;font-size:18px;z-index:1;background:var(--bg);padding:0 3px}
+.flow-step:first-child{border-radius:8px 0 0 8px}
+.flow-step:last-child{border-radius:0 8px 8px 0}
+.flow-icon{font-size:18px;margin-bottom:5px}
+.flow-label{font-weight:700;color:var(--navy);font-size:11px}
+.flow-tool{font-size:10px;color:var(--muted);margin-top:2px}
+.flow-time{font-size:10px;color:var(--blue);font-weight:500;margin-top:3px}
+
+/* HIGHLIGHT BOX */
+.hbox{background:var(--light);border-left:4px solid var(--navy);border-radius:0 8px 8px 0;padding:.9rem 1rem;margin-bottom:.75rem;font-size:13px}
+.hbox-title{font-weight:700;color:var(--navy);margin-bottom:.3rem}
+.hbox-dark{background:var(--navy);color:#fff;border-radius:8px;padding:1rem 1.25rem;margin:.75rem 0;font-size:14px;text-align:center;font-weight:700;line-height:1.5}
+
+/* PHOTO GRID */
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:.75rem}
+.photo-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.9rem .5rem;text-align:center}
+.photo-icon{width:48px;height:48px;border-radius:50%;background:var(--navy);margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.photo-icon svg{width:22px;height:22px}
+.photo-icon.ng{background:#A32D2D}
+.photo-label{font-size:12px;font-weight:700;color:var(--navy)}
+.photo-label.ng{color:#A32D2D}
+.photo-desc{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* CHECKLIST */
+.checklist{list-style:none;font-size:13px;margin-bottom:.75rem}
+.checklist li{padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start}
+.checklist-box{width:18px;height:18px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:2px;display:block}
+.checklist .note{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* WARN */
+.warn{background:#FAEEDA;border-left:3px solid #EF9F27;border-radius:0 8px 8px 0;padding:.75rem 1rem;font-size:12px;color:#412402;margin-bottom:.75rem;line-height:1.6}
+
+/* NOTE BOX */
+.note-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-size:12px;color:var(--muted);margin-top:.75rem;line-height:1.6}
+
+/* ROADMAP */
+.roadmap{display:flex;flex-direction:column;gap:12px;margin-bottom:1rem}
+.roadmap-item{display:flex;gap:12px;align-items:flex-start}
+.roadmap-badge{min-width:72px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:20px;text-align:center;white-space:nowrap}
+.phase1{background:#E1F5EE;color:#0F6E56}
+.phase2{background:#E6F1FB;color:#185FA5}
+.phase3{background:#FAEEDA;color:#854F0B}
+.roadmap-content{flex:1;font-size:13px}
+.roadmap-content strong{color:var(--navy)}
+.roadmap-meta{display:flex;gap:12px;margin-top:4px}
+.roadmap-meta span{font-size:11px;color:var(--muted)}
+
+/* FOOTER */
+.footer{text-align:center;padding:2rem 1rem;font-size:12px;color:var(--muted);border-top:1px solid var(--border);margin-top:2rem}
+.footer strong{color:var(--navy)}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:0 0 1.5rem}
+
+@media(max-width:600px){
+  .hero{padding:2rem 1.25rem 1.75rem}
+  .hero h1{font-size:20px}
+  .card{padding:1.25rem}
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
+  .flow{flex-direction:column}
+  .flow-step{border-radius:8px!important;margin-bottom:6px}
+  .flow-step::after{display:none}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="sticky-nav">
+  <div class="nav-inner">
+    <span class="nav-logo">Soul Sync's AI動画</span>
+    <div class="nav">
+      <a href="#service">概要</a>
+      <a href="#flow">フロー</a>
+      <a href="#tools">ツール</a>
+      <a href="#cost">コスト</a>
+      <a href="#profit">収益性</a>
+      <a href="#sales">営業</a>
+      <a href="#materials">必要素材</a>
+      <a href="#roadmap">ロードマップ</a>
+    </div>
+  </div>
+</div>
+
+<div class="site">
+
+  <div class="hero">
+    <div class="hero-badge">社内営業向けガイド</div>
+    <h1>AI動画生成サービス<br>業務整理・営業活用ガイド</h1>
+    <p>SNS向けAI動画制作の制作フロー・ツール・コスト・営業トークをすべてまとめた社内リファレンスです。</p>
+    <div class="hero-meta">
+      <span>株式会社ソウルシンクス</span>
+      <span>2026年4月作成</span>
+      <span>対象：社内営業メンバー</span>
+    </div>
+  </div>
+
+  <!-- 1. サービス概要 -->
+  <div class="card" id="service">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">サービス概要</div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">提供形態</div><div class="kpi-val" style="font-size:15px;margin-top:4px">制作代行型</div><div class="kpi-sub">撮影なし・AI生成のみ</div></div>
+      <div class="kpi"><div class="kpi-label">動画の尺</div><div class="kpi-val">45〜60<span style="font-size:13px;font-weight:400">秒</span></div><div class="kpi-sub">リール・横型対応</div></div>
+      <div class="kpi"><div class="kpi-label">標準プラン</div><div class="kpi-val">月8本</div><div class="kpi-sub">150,000円（税別）</div></div>
+      <div class="kpi"><div class="kpi-label">ターゲット</div><div class="kpi-val" style="font-size:14px;margin-top:4px">中小企業</div><div class="kpi-sub">SNS運用に課題を持つ事業者</div></div>
+    </div>
+  </div>
+
+  <!-- 2. 制作フロー -->
+  <div class="card" id="flow">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">制作フロー・工数内訳</div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-icon">📝</div><div class="flow-label">①台本作成</div><div class="flow-tool">Claude</div><div class="flow-time">20〜30分</div></div>
+      <div class="flow-step"><div class="flow-icon">🖼</div><div class="flow-label">②画像生成</div><div class="flow-tool">Gemini</div><div class="flow-time">30〜60分</div></div>
+      <div class="flow-step"><div class="flow-icon">🎬</div><div class="flow-label">③動画生成</div><div class="flow-tool">Kling AI</div><div class="flow-time">30〜60分</div></div>
+      <div class="flow-step"><div class="flow-icon">🔊</div><div class="flow-label">④音声生成</div><div class="flow-tool">Fish Audio</div><div class="flow-time">15〜30分</div></div>
+      <div class="flow-step"><div class="flow-icon">✂️</div><div class="flow-label">⑤編集</div><div class="flow-tool">CapCut Pro</div><div class="flow-time">45〜60分</div></div>
+    </div>
+    <div class="hbox">
+      <div class="hbox-title">合計工数：1本あたり約2.5〜4時間</div>
+      テンプレート化・プロンプト資産の蓄積により、将来的には1〜2時間/本が目標です。現状3〜5時間は正常範囲。
+    </div>
+    <table class="tbl">
+      <thead><tr><th>ステップ</th><th>ツール</th><th>所要時間</th><th>ポイント・注意</th></tr></thead>
+      <tbody>
+        <tr><td>①台本作成</td><td>Claude</td><td>20〜30分</td><td>プロンプトの質が仕上がりを左右する</td></tr>
+        <tr><td>②画像生成</td><td>Gemini</td><td>30〜60分</td><td>世界観統一に複数回リトライ必要</td></tr>
+        <tr><td>③動画生成</td><td>Kling AI</td><td>30〜60分</td><td>生成待ち・品質チェック含む</td></tr>
+        <tr><td>④音声生成</td><td>Fish Audio</td><td>15〜30分</td><td>声質・速度・イントネーション調整</td></tr>
+        <tr><td>⑤編集・書き出し</td><td>CapCut Pro</td><td>45〜60分</td><td>テンプレート活用で大幅短縮可</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. ツール一覧 -->
+  <div class="card" id="tools">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">使用ツール一覧</div>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>ツール</th><th>役割</th><th>強み</th><th>注意点</th></tr></thead>
+      <tbody>
+        <tr><td>Claude</td><td>台本作成</td><td>自然な日本語・構成力が高い</td><td>長文は分割推奨</td></tr>
+        <tr><td>Gemini</td><td>画像生成</td><td>Google連携・無料枠充実</td><td>キャラクター維持が難しい場合あり</td></tr>
+        <tr><td>Kling AI</td><td>動画生成</td><td>高品質・リアル系動画に強い</td><td>英語UI・生成時間あり</td></tr>
+        <tr><td>Fish Audio</td><td>音声生成</td><td>日本語対応・多様な声質</td><td>商用利用は有料プラン必須</td></tr>
+        <tr><td>CapCut Pro</td><td>編集・書き出し</td><td>直感的・テロップ自動生成あり</td><td>素材の商用利用条件を要確認</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4. コスト -->
+  <div class="card" id="cost">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">ツールコスト詳細</div>
+    </div>
+    <div class="sub-title">Kling AIアカウント分離の考え方</div>
+    <div class="warn">自社Instagram運用とクライアント案件は、Kling AIのアカウントを分けて管理することを推奨します。コスト把握・クレジット枯渇リスク回避・スケール時の管理効率のために重要です。</div>
+
+    <div class="sub-title">Kling AIクレジット消費シミュレーション（1,200cr/本）</div>
+    <table class="tbl">
+      <thead><tr><th>用途</th><th>月間本数</th><th>消費cr</th><th>必要プラン</th><th>月額</th></tr></thead>
+      <tbody>
+        <tr><td>自社Instagram（1アカウント）</td><td>15本</td><td>18,000cr</td><td>Ultra</td><td>$159.99（約24,000円）</td></tr>
+        <tr><td>クライアント案件</td><td>8本</td><td>9,600cr</td><td>Ultra</td><td>$159.99（約24,000円）</td></tr>
+        <tr class="bold"><td>合計（別アカウント運用時）</td><td>—</td><td>27,600cr</td><td>Ultra×2</td><td>約48,000円/月</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sub-title">月間ツール経費（1クライアント・クライアント専用アカウント）</div>
+    <table class="tbl">
+      <thead><tr><th>ツール</th><th>プラン</th><th>月額（USD）</th><th>月額（円）</th></tr></thead>
+      <tbody>
+        <tr><td>Kling AI（クライアント専用）</td><td>Ultra</td><td>$159.99</td><td>約24,000円</td></tr>
+        <tr><td>Fish Audio</td><td>Plus</td><td>$5.50</td><td>約825円</td></tr>
+        <tr><td>Claude</td><td>Pro</td><td>$20.00</td><td>約3,000円</td></tr>
+        <tr><td>Gemini</td><td>無料</td><td>$0</td><td>0円</td></tr>
+        <tr><td>CapCut</td><td>Pro</td><td>$19.99</td><td>約3,000円</td></tr>
+        <tr class="bold"><td>合計</td><td>—</td><td>$205〜</td><td>約30,825円/月</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5. 収益性 -->
+  <div class="card" id="profit">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">収益性シミュレーション</div>
+    </div>
+    <div class="sub-title">1クライアント（月8本・15万円）</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">売上</div><div class="kpi-val">15万円</div><div class="kpi-sub">月8本×150,000円</div></div>
+      <div class="kpi"><div class="kpi-label">ツール経費</div><div class="kpi-val" style="color:#A32D2D">▲3万円</div><div class="kpi-sub">約30,825円</div></div>
+      <div class="kpi"><div class="kpi-label">ツール粗利率</div><div class="kpi-val" style="color:#0F6E56">約79%</div><div class="kpi-sub">業界水準を大幅上回る</div></div>
+      <div class="kpi"><div class="kpi-label">実質利益</div><div class="kpi-val">約7万円</div><div class="kpi-sub">人件費差引後</div></div>
+    </div>
+
+    <div class="sub-title">クライアント数増加時のシミュレーション</div>
+    <table class="tbl">
+      <thead><tr><th>クライアント数</th><th>月間売上</th><th>ツール経費</th><th>人件費</th><th>実質利益</th></tr></thead>
+      <tbody>
+        <tr><td>1社（現状）</td><td>150,000円</td><td>約31,000円</td><td>約48,000円</td><td>約71,000円</td></tr>
+        <tr><td>2社</td><td>300,000円</td><td>約38,000円</td><td>約96,000円</td><td>約166,000円</td></tr>
+        <tr><td>3社</td><td>450,000円</td><td>約45,000円</td><td>約144,000円</td><td>約261,000円</td></tr>
+        <tr class="bold"><td>5社</td><td>750,000円</td><td>約58,000円</td><td>約240,000円</td><td>約452,000円</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box">クライアント数が増えるほど、ツール経費の増加は最小限（Klingクレジット追加分のみ）のため、粗利率が改善されます。人件費は時給2,000円・1本3時間で試算。</div>
+  </div>
+
+  <!-- 6. 営業トーク -->
+  <div class="card" id="sales">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">営業トークの骨格</div>
+    </div>
+    <div class="sub-title">ターゲット顧客の課題設定</div>
+    <div style="background:var(--bg2);border-radius:8px;border:1px solid var(--border);padding:1rem 1.25rem;margin-bottom:.75rem">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px"><span style="color:#A32D2D;font-weight:700;flex-shrink:0;margin-top:1px">✕</span><span>「動画を作りたいけど、撮影・編集の時間も人もない」</span></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px"><span style="color:#A32D2D;font-weight:700;flex-shrink:0;margin-top:1px">✕</span><span>「外注したら1本5〜10万円かかって続かなかった」</span></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px"><span style="color:#A32D2D;font-weight:700;flex-shrink:0;margin-top:1px">✕</span><span>「毎週投稿したいのにネタが尽きる・クオリティが安定しない」</span></div>
+      </div>
+    </div>
+    <div class="hbox-dark">「AIを使えば、撮影ゼロ・高品質・週1本納品が実現できます。<br>しかも従来の動画制作の3分の1以下のコストで。」</div>
+
+    <div class="sub-title">よくある質問と回答</div>
+    <table class="tbl">
+      <thead><tr><th style="width:38%">質問</th><th>回答</th></tr></thead>
+      <tbody>
+        <tr><td>AI動画ってバレませんか？</td><td>「AIクリエイティブ」として訴求する方向性もあります</td></tr>
+        <tr><td>どんな業種に向いていますか？</td><td>商品紹介・採用・セミナー告知など幅広く対応可能です</td></tr>
+        <tr><td>修正は何回できますか？</td><td>初稿＋2回まで（契約時に明記推奨）</td></tr>
+        <tr><td>著作権は大丈夫ですか？</td><td>グレーゾーンあり。ツールごとの利用規約確認が必要です</td></tr>
+        <tr><td>納期はどのくらいですか？</td><td>最短翌営業日〜3営業日を目安としています</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 7. 必要素材 -->
+  <div class="card" id="materials">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">制作に必要な素材・情報</div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:1.25rem">制作開始前に、営業段階でヒアリング・素材収集を完了させてください。</p>
+
+    <div class="sub-title">人物・キャラクターの写真</div>
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="photo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="photo-label">正面</div>
+        <div class="photo-desc">顔全体が明瞭に映っているもの</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="photo-label">斜め（左・右）</div>
+        <div class="photo-desc">45度程度・左右両方が理想</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="photo-label">横（左・右）</div>
+        <div class="photo-desc">輪郭・鼻・あごが確認できること</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-icon ng"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <div class="photo-label ng">NGケース</div>
+        <div class="photo-desc">ピンぼけ・逆光・帽子・サングラス</div>
+      </div>
+    </div>
+
+    <div class="sub-title">音声素材</div>
+    <ul class="checklist">
+      <li><span class="checklist-box"></span><span><strong>尺：約1分程度</strong>（最低30秒以上）の音声データ<div class="note">Fish Audioの声質学習に使用します</div></span></li>
+      <li><span class="checklist-box"></span><span><strong>品質：明瞭に話しているもの</strong><div class="note">BGM・雑音・エコーなし。静かな環境での録音が理想</div></span></li>
+      <li><span class="checklist-box"></span><span><strong>声が未定の場合</strong>は、サンプルを複数提案して選んでいただく形で対応可能<div class="note">Fish AudioのライブラリAI音声を複数案としてご提示します</div></span></li>
+    </ul>
+
+    <div class="sub-title">映像素材</div>
+    <ul class="checklist">
+      <li><span class="checklist-box"></span><span><strong>約1分間、実際に話している映像</strong><div class="note">話し方・表情・雰囲気の参照に使用。キャラクターの場合も同様</div></span></li>
+      <li><span class="checklist-box"></span><span><strong>必須ではありません</strong>が、あるとクオリティが大幅に向上します<div class="note">写真のみでも制作は可能です</div></span></li>
+    </ul>
+
+    <div class="sub-title">キャラクター詳細ヒアリング</div>
+    <div class="warn">「明るくポップにしたい」というご希望があっても、素材の雰囲気によっては「穏やかで優しすぎるイメージ」になってしまうことがあります。事前ヒアリングで認識を合わせることが、手戻りゼロの制作につながります。</div>
+    <table class="tbl">
+      <thead><tr><th style="width:30%">ヒアリング項目</th><th>確認内容・質問例</th></tr></thead>
+      <tbody>
+        <tr><td>性格・印象</td><td>明るくポップ / 落ち着いて信頼感 / 親しみやすく柔らかい など</td></tr>
+        <tr><td>喋り方・口調</td><td>丁寧語か？フレンドリーか？テンポは速め？ゆっくり？語尾の癖は？</td></tr>
+        <tr><td>NGな表現</td><td>使ってほしくない言葉・雰囲気はあるか？</td></tr>
+        <tr><td>参考イメージ</td><td>参考にしたいInstagramアカウント・動画があれば共有してもらう</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 8. ロードマップ -->
+  <div class="card" id="roadmap">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <div class="section-title">標準化・改善ロードマップ</div>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-badge phase1">Phase 1</div>
+        <div class="roadmap-content">
+          <strong>今すぐ</strong>：台本プロンプトのテンプレート化、画像生成の「キャラクター固定」手順整備
+          <div class="roadmap-meta"><span>目標：3時間/本</span><span>優先度：高</span></div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-badge phase2">Phase 2</div>
+        <div class="roadmap-content">
+          <strong>1〜2ヶ月</strong>：CapCutテンプレート作成、チェックリスト化、Klingクレジット消費量の記録開始
+          <div class="roadmap-meta"><span>目標：2時間/本</span><span>優先度：中</span></div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-badge phase3">Phase 3</div>
+        <div class="roadmap-content">
+          <strong>3〜6ヶ月</strong>：複数メンバーへの横展開、月15〜20本体制確立、Klingアカウント正式分離
+          <div class="roadmap-meta"><span>目標：1〜1.5時間/本</span><span>優先度：中長期</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">今後の判断基準</div>
+    <table class="tbl">
+      <thead><tr><th style="width:48%">判断ポイント</th><th>推奨アクション</th></tr></thead>
+      <tbody>
+        <tr><td>クライアントが2社以上になった</td><td>Kling AIをクライアント専用アカウントに分離</td></tr>
+        <tr><td>月間cr消費が22,000crを超えた</td><td>Ultraプラン2契約（52,000cr）への移行を検討</td></tr>
+        <tr><td>自社Instagram2アカウント目を追加</td><td>Ultraプラン2契約が実質的に唯一の選択肢</td></tr>
+        <tr><td>1本あたりの工数が2時間を切った</td><td>クライアント単価の見直し・値上げ交渉のタイミング</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box"><strong>重要注記：</strong>本資料の料金は2026年4月時点の情報です。各ツールの料金は予告なく変更される場合があるため、必ず各公式サイトで最新情報をご確認ください。為替レートは1USD＝150円で計算しています。Fish AudioおよびCapCut Proの商用利用については、各サービスの利用規約を必ずご確認ください。</div>
+  </div>
+
+  <div class="footer">
+    <strong>株式会社ソウルシンクス</strong>　AI動画生成サービス 業務整理・営業活用ガイド<br>
+    作成日：2026年4月　対象：社内営業メンバー（ITリテラシー中〜高）
+  </div>
+
+</div>
+</body>
+</html>
